@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { Main } from './todolist/main/main';
+import { Main } from './todolist/pages/main/main';
+
 
 export const routes: Routes = [
     {

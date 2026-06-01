@@ -4,22 +4,24 @@
       <p class="font-semibold text-2xl text-[#09090B] leading-[150%]">Welcome Back!</p>
       <p class="text-[#737373] text-[16px] font-normal">
         {{
-          tasks().length > 0 && !visible()
+          store.tasks().length > 0 && !store.visible()
             ? 'Here’s a list of your tasks for this month.'
             : "Don't forget to add your new tasks for this month!"
         }}
       </p>
     </div>
-    <img src="Rectangle 2.svg" alt="" />
+    <img [src]="store.profileimg()" alt="" />
   </div>
 </header>
-@if (tasks().length > 0 && !visible()) {
+@if (store.tasks().length > 0 && !store.visible()) {
   <div class="flex justify-between pt-8 gap-4">
-    <ax-text-box
+   <ax-form-field>
+     <ax-text-box
       class="w-full sm:w-[320px]"
       placeholder="Filter the tasks..."
-      (onValueChanged)="search($event)"
-    ></ax-text-box>
+      (onValueChanged)="onSeachValueChanged($event)"
+    ></ax-text-box> 
+   </ax-form-field>
     <ax-button color="dark" text="Add Task" (onClick)="openform()"></ax-button>
   </div>
 }

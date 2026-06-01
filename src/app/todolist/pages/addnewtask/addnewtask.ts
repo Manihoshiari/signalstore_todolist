@@ -1,8 +1,9 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { AXButtonComponent } from '@acorex/components/button';
-
 import { AXUploaderZoneDirective } from '@acorex/cdk/uploader';
 import { AXUploaderBrowseDirective } from '@acorex/cdk/uploader';
+import { taskstore } from '../../store/todolist.store';
+
 
 @Component({
   selector: 'app-addnewtask',
@@ -11,11 +12,8 @@ import { AXUploaderBrowseDirective } from '@acorex/cdk/uploader';
   styleUrl: './addnewtask.css',
 })
 export class Addnewtask {
-  openForm = output();
-
-  
-
+  store = inject(taskstore);
   create() {
-    this.openForm.emit();
+    this.store.changevisible(true);
   }
 }

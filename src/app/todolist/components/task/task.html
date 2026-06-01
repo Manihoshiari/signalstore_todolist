@@ -1,0 +1,58 @@
+<div
+  axDropList
+  class="grid sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 grid-cols-1 gap-4 items-stretch pt-8"
+>
+  @for (item of store.filteredtask(); track $index) {
+    <main class="shadow-xs border border-[#E5E5E5] rounded-2xl p-4 flex flex-col gap-2.5">
+      <div class="flex justify-between">
+        <div
+          class="text-[12px] font-semibold text-[#1447E6] bg-[#EFF6FF] py-0.5 px-2 rounded-lg"
+       
+          [ngClass]="getstatus(item.taskstats)"
+        >
+          <ax-icon class="fa-solid fa-circle text-[8px]"></ax-icon> {{ item.taskstats }}
+        </div>
+        <ax-button [look]="'link'" class="ax-sm">
+          <ax-icon class="fa-solid fa-ellipsis-vertical text-[#737373]"></ax-icon>
+          <ax-dropdown-panel>
+            <ax-button-item-list (onItemClick)="setstatus($event, item.id)">
+              <ax-button-item text="In Progress"></ax-button-item>
+              <ax-button-item text="Backlog"></ax-button-item>
+              <ax-button-item text="Canceled"></ax-button-item>
+              <ax-button-item text="Complete"></ax-button-item>
+              <ax-button-item (onClick)="deletetask(item.id)" text="Delete" color="danger"
+                ><ax-prefix><ax-icon icon="fa-solid fa-trash-can"></ax-icon></ax-prefix
+              ></ax-button-item>
+            </ax-button-item-list>
+          </ax-dropdown-panel>
+        </ax-button>
+      </div>
+      <div class="flex flex-col justify-start gap-1">
+        <p class="font-semibold text-[#09090B] text-[16px] leading-6">{{ item.taskname }}</p>
+        <p class="text-[#737373] text-[14px] font-normal truncate line-clamp-1">
+          {{ item.describion }}
+        </p>
+      </div>
+      <div class="flex justify-between">
+        <p class="text-[#09090B] text-[14px] font-medium">Assignees:</p>
+        <img [src]="item.assignees" alt="" />
+      </div>
+      <div class="flex justify-between">
+        <p class="text-[#737373] text-[14px] font-normal flex gap-2 whitespace-nowrap items-center">
+          <ax-icon
+            (click)="changeflag(item.id)"
+            class="fa-flag cursor-pointer"
+            [class]="item.flag ? 'fas text-red-500' : 'fa-regular '"
+          ></ax-icon>
+          {{ item.date | date: 'dd MMM yyyy' }}
+        </p>
+        <p
+          class="text-[12px] font-medium py-0.5 px-2 rounded-lg"
+          [ngClass]="getpririty(item.pririty)"
+        >
+          {{ item.pririty }}
+        </p>
+      </div>
+    </main>
+  }
+</div>

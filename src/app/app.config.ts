@@ -19,7 +19,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(),
-  
+   {provide: AX_LOCALSTORAGE_SECRET_KEY, useValue: 'secretkey'},
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     importProvidersFrom(

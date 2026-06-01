@@ -1,15 +1,4 @@
-import {
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
-  inject,
-  output,
-  Output,
-  signal,
-  ViewChild,
-  viewChild,
-} from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import {
   AXFormComponent,
   AXValidationRuleDirective,
@@ -22,19 +11,17 @@ import { AXTextBoxComponent } from '@acorex/components/text-box';
 import { AXTextAreaComponent } from '@acorex/components/text-area';
 import { AXSelectBoxComponent } from '@acorex/components/select-box';
 import { AXSearchBoxModule } from '@acorex/components/search-box';
-import {
-  AXDecoratorClearButtonComponent,
-  AXDecoratorIconComponent,
-} from '@acorex/components/decorators';
+import { AXDecoratorClearButtonComponent } from '@acorex/components/decorators';
 import { AXDateTimeBoxComponent } from '@acorex/components/datetime-box';
 import { AXSelectionList2Module } from '@acorex/components/selection-list-2';
 import { AXButtonComponent } from '@acorex/components/button';
 import { FormsModule } from '@angular/forms';
 import { AXDataSource } from '@acorex/cdk/common';
-import { newTask } from '../todolist.model';
+import { newTask } from '../../models/todolist.model';
 import { AXTabsComponent, AXTabStripChangedEvent } from '@acorex/components/tabs';
 import { AXTabItemComponent } from '@acorex/components/tabs';
-import { todolistService } from '../todolist.service';
+import { taskstore } from '../../store/todolist.store';
+
 @Component({
   selector: 'app-form',
   imports: [
@@ -59,20 +46,19 @@ import { todolistService } from '../todolist.service';
   styleUrl: './form.css',
 })
 export class Form {
-  data = inject(todolistService);
+  store = inject(taskstore);
   taskName = signal<string>('');
   describtion = signal<string>('');
   submite = signal<boolean>(false);
   assignee = signal<string>('');
   date = signal<string>('');
   priority = signal<string>('');
-  closeform = output();
   formValue = output<newTask>();
-  datasource = new AXDataSource<any>({
+  dataSource = new AXDataSource<any>({
     pageSize: 5,
     key: 'id',
     load: async (e) => {
-      const items = await this.data.getdata();
+      const items = await this.store.datasource();
 
       return {
         items,
@@ -95,20 +81,20 @@ export class Form {
     },
   ];
   cancel() {
-    this.closeform.emit();
+    this.store.changevisible(false);
   }
-  tabchanged(e: AXTabStripChangedEvent) {
-    this.priority.set(e.tab.text);
+  tabchanged(activeTab: AXTabStripChangedEvent) {
+    this.priority.set(activeTab.tab.text);
   }
-  validateform(e: AXFormValidationEvent) {
-    this.submite.set(e.result.result);
+  validateform(validation: AXFormValidationEvent) {
+    this.submite.set(validation.result.result);
     this.addtask();
   }
   addtask() {
     if (this.submite()) {
-      this.formValue.emit({
-        taskname:this.taskName(),
-        describion:this.describtion() ,
+      this.store.addtask({
+        taskname: this.taskName(),
+        describion: this.describtion(),
         assignees: this.assignee(),
         date: this.date(),
         id: new Date().getTime().toString(),
@@ -116,6 +102,7 @@ export class Form {
         pririty: this.priority(),
         flag: false,
       });
+      this.store.changevisible(false);
     }
   }
 }

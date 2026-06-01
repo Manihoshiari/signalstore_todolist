@@ -25,6 +25,7 @@
     "@angular/router": "^21.2.0",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@hugeicons/core-free-icons": "^4.1.4",
+    "@ngrx/signals": "^21.1.0",
     "material-icons": "^1.13.14",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
